@@ -9,8 +9,9 @@ Use when Gail asks for a "stunning", "cinematic" or "like The Last Boring Slide"
 
 ## Source of truth
 
-- Repository: https://github.com/misszmissz499-png/cinematic-deck (`index.html` is the engine plus the demo deck). Every change to the engine, the method or this skill is committed and pushed here, with an entry in `docs/NOTES.md`.
-- Template artifact (same engine): https://claude.ai/artifact/4XHqyLEaaTC5brFN65vPGY (slug 1c861c19-c438-4a11-8184-a6f197d17285).
+- Repository (the source of truth): https://github.com/misszmissz499-png/cinematic-deck (`index.html` is the engine plus the demo deck). Every change to the engine, the method or this skill is committed and pushed here, with an entry in `docs/NOTES.md`. Clone it and start from its `index.html`.
+- Template artifact (a mirror of the repo's `index.html`; republish it whenever the engine changes): https://claude.ai/artifact/4XHqyLEaaTC5brFN65vPGY (slug 1c861c19-c438-4a11-8184-a6f197d17285).
+- Scenes written for one deck (for example the lamp, tide or relay scenes of her APEX Studio deck) stay in that deck's file. Add a scene to the engine library only when Gail asks.
 
 `index.html` has two script blocks:
 - `DECK CONFIG` – the only part you rewrite per topic.
@@ -34,7 +35,7 @@ Use when Gail asks for a "stunning", "cinematic" or "like The Last Boring Slide"
    - `bg`, `accent`, `warm`, `grade` (0 for flat template slides), `hud` colour.
 4. **Check it.** Save to a file and run `python3 tools/shoot.py` (headless Chrome via playwright, flags `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`). It presses ArrowRight through every beat and screenshots each beat and the middle of each transition; look at a contact sheet. Fix overlaps (text on chart lines, labels under big numbers – use `until`), readability on bright scenes (`shadow`), console errors. Google Fonts fail in the sandbox, so fallback fonts in screenshots are expected.
 5. **Publish** as a new artifact (publish_files, icon `slides`). Don't overwrite the template.
-6. **Sync.** If the engine, the method or this skill changed, commit and push to the repository and add a dated entry to `docs/NOTES.md` (what changed and why).
+6. **Sync.** If the engine, the method or this skill changed, commit and push to the repository, add a dated entry to `docs/NOTES.md` (what changed and why), and republish the template artifact from the new `index.html`.
 
 ## Reply
 

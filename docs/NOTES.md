@@ -2,6 +2,10 @@
 
 Newest first. Every change to the engine, the method or the demo gets an entry: what changed and why.
 
+## 2026-11-29 · source of truth
+
+The repository is now the single source of truth; the template artifact is republished from `index.html` whenever the engine changes (it had fallen behind at v0.1). Scenes written for one deck stay in that deck — Gail decided the APEX lamp, tide and relay scenes are not added to the library for now.
+
 ## 2026-11-29 · v0.2 · images, live bars, CJK, blackout
 
 Came out of building a Chinese 12-slide competition deck on the engine.
