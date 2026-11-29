@@ -4,7 +4,9 @@ A single-file WebGL2 presentation engine: GPU shader scenes, physical transition
 
 一个单文件的电影感演示引擎：每页是实时 GPU 场景，转场是撕纸、墨水、翻牌、推镜，按节拍推进，带演讲备注和合成音效。无需构建，浏览器直接打开 `index.html`。
 
-**Live demo:** https://<your-github-user>.github.io/cinematic-deck/ (after GitHub Pages is on)
+**Live demo:** https://claude.ai/artifact/4XHqyLEaaTC5brFN65vPGY
+
+GitHub Pages (once enabled in Settings → Pages): https://misszmissz499-png.github.io/cinematic-deck/
 
 ## Controls
 

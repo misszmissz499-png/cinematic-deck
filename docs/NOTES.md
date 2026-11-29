@@ -2,6 +2,10 @@
 
 Newest first. Every change to the engine, the method or the demo gets an entry: what changed and why.
 
+## 2026-11-29 · skill synced
+
+`SKILL.md` now holds the full cinematic-deck skill as saved in Claude, plus a sync step: every change to the engine, method or skill is committed here with a NOTES entry.
+
 ## 2026-11-29 · v0.1 · first release
 
 **Starting point.** Reverse-engineered *The Last Boring Slide* (a public artifact): one ~7,000-line HTML file, three.js and six fonts inlined, 13 hand-written GLSL scenes, 10 custom transitions, synthesized audio, beat timelines with speaker notes.
