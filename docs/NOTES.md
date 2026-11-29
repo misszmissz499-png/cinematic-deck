@@ -2,6 +2,18 @@
 
 Newest first. Every change to the engine, the method or the demo gets an entry: what changed and why.
 
+## 2026-11-29 · teardown of The Last Boring Slide
+
+Read the reference artifact end to end and wrote `docs/teardown/` (Chinese): how it is built, the narrative arc, number techniques, typing and selection-box timing, every slide, every transition, colour/grade, audio, and a reuse playbook.
+
+Main findings:
+- The cinema comes from four things together: a narrative arc (boring → broken → one order of magnitude per slide → ∞ → back to the template), one motif in every world (selection box, 16:9 rectangle, caret, page number), numbers given physical scale, and production discipline (per-slide palette/grade, physical transitions, sound per concept, timed speaker notes).
+- "Rise to space and come back" is a pattern, not one slide: small → big inside each slide, a drop to human scale between slides, and one big return (every slide laid on one curve, ride down to "today", page number back to 1).
+- Page numbers are themselves an exponential: 1, 2, 3 → Fibonacci with growing skips → scientific notation → ∞ → 1.
+- Our engine covers about half of the techniques; the playbook lists five small extensions (beat page strings, selection box item, type/erase/caret sequence, portal transition, fuller grade params) that would cover most of the signature feel. Photoreal 3D worlds are out of scope for the single-file engine.
+
+Facts and figures quoted in the teardown are the original deck's claims and are not verified. Speaker notes are paraphrased; the raw reading notes stay local and are not committed.
+
 ## 2026-11-29 · source of truth
 
 The repository is now the single source of truth; the template artifact is republished from `index.html` whenever the engine changes (it had fallen behind at v0.1). Scenes written for one deck stay in that deck — Gail decided the APEX lamp, tide and relay scenes are not added to the library for now.

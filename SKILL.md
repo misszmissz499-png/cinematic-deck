@@ -17,12 +17,18 @@ Use when Gail asks for a "stunning", "cinematic" or "like The Last Boring Slide"
 - `DECK CONFIG` – the only part you rewrite per topic.
 - `ENGINE` – leave as is unless you are adding a scene, post effect or transition to the library.
 
+## Method reference
+
+`docs/teardown/` is a full teardown of *The Last Boring Slide* (in Chinese): architecture, narrative arc (boring opening → rising scale → ∞ → back to the template), 15 number techniques, typing/backspace/selection-box timing, all 13 slides (structure, world, palette, camera, sound, grade), 10 transitions, colour/grade table, audio design, and a playbook with a per-slide design card and a feasibility map for this engine. Read `02-narrative.md`, `03-numbers.md` and `09-playbook.md` before writing a storyline; fill the design card in `09-playbook.md` for each slide.
+
 ## Steps
 
 1. **Facts first.** Search for every number that will appear on screen. Record the source per slide. If a number cannot be verified, leave it out or label it as an estimate in the speaker notes. Never invent data points between two real ones; use a dashed line or two separate markers instead.
 2. **Storyline (6–9 slides, 2–4 beats each).** The shape that works:
    - Open on a deliberately boring template slide (`scene:'template'`, Arial, white, bullets). Beat 2–3 breaks it (`post:{type:'crack'}`) from the most surprising number.
-   - Escalate: one idea per slide, one number per beat, each slide its own world (price drop, scale, mechanism, future).
+   - Escalate: one idea per slide, one number per beat, each slide its own world (price drop, scale, mechanism, future). Give each number a physical scale (see `docs/teardown/03-numbers.md`), go small → big inside a slide and drop back to human scale between slides.
+   - Pick one motif that appears in every slide (the original uses the PowerPoint selection box and the 16:9 rectangle).
+   - Second-to-last slide: put the whole talk back on one structure so the audience sees where "today" is.
    - End back on the plain template (`Any questions?`), type one last question with `style:'type'`, and tilt the slide (`post:{type:'tilt'}`).
    - Speaker notes per beat: what to say, in her voice, plus the source on the last beat.
 3. **Write the config** (full reference: `docs/CONFIG.md`). Stage is 1920×1080, y down, text y = first baseline. Per slide:

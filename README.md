@@ -42,6 +42,7 @@ Everything topic-specific lives in the `DECK CONFIG` script block at the top of 
 - `index.html` – engine and the demo deck (European battery storage, data verified Nov 2026).
 - `docs/CONFIG.md` – config reference.
 - `docs/NOTES.md` – design log: method, decisions, what changed and why.
+- `docs/teardown/` – full teardown of *The Last Boring Slide* (Chinese): narrative, numbers, typing, every slide, transitions, colour, audio, reuse playbook.
 - `SKILL.md` – instructions an AI assistant follows to produce a new deck from a topic.
 - `tools/shoot.py` – headless Chrome walkthrough for visual checks.
 
