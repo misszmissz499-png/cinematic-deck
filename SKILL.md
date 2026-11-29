@@ -29,7 +29,7 @@ Use when Gail asks for a "stunning", "cinematic" or "like The Last Boring Slide"
    - `enter`: transition `fade | tear | ink | flaps | zoom`. Never repeat one back to back.
    - `anim:{name:[valuePerBeat...]}`, `animRate`, `animFrom` – smoothed values driving the scene (ladder needs `lv` = log10 value; curve needs `draw`, `dim`; blocks: `fill`, `cam`; landscape: `sun` 0 noon, 1 sunset, 2 night).
    - `params` for `ladder` (x, y0, y1, lo, hi) and `curve` (plot box, data, dashFrom).
-   - `items`: text `{t, x, y, size, font:'display|text|serif|mono|arial', color, align, at, until, delay, style:'rise|fade|blur|type|none', glow, shadow, id}` or `{rect:[x,y,w,h], color}`. `t/x/y` can be functions of state `s` (`s.a`, `s.beat`, `s.box[id]`), for live counters and labels that follow the scene.
+   - `items`: text `{t, x, y, size, font:'display|text|serif|mono|arial', color, align, at, until, delay, style:'rise|fade|blur|type|none', glow, shadow, id}` or `{rect:[x,y,w,h] or s=>[...], color, radius}`, or `{img:'key', box, radius, shadow}` with images in `DECK.images` as data URIs. Chinese text works: CJK fallbacks and per-character reveal are built in. `t/x/y` can be functions of state `s` (`s.a`, `s.beat`, `s.box[id]`), for live counters and labels that follow the scene.
    - `beats:[{notes, sfx}]`, `sfx`: `tick | shimmer | sub | drop | crack | whoosh`.
    - `bg`, `accent`, `warm`, `grade` (0 for flat template slides), `hud` colour.
 4. **Check it.** Save to a file and run `python3 tools/shoot.py` (headless Chrome via playwright, flags `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`). It presses ArrowRight through every beat and screenshots each beat and the middle of each transition; look at a contact sheet. Fix overlaps (text on chart lines, labels under big numbers – use `until`), readability on bright scenes (`shadow`), console errors. Google Fonts fail in the sandbox, so fallback fonts in screenshots are expected.
@@ -38,4 +38,4 @@ Use when Gail asks for a "stunning", "cinematic" or "like The Last Boring Slide"
 
 ## Reply
 
-In Chinese if she wrote in Chinese. One line on what the deck is, the controls (→/click next, ← back, N notes, O overview, F fullscreen, M sound), sources, and what she'd need to change if she presents in another language. Deck text in English unless she asks otherwise.
+In Chinese if she wrote in Chinese. One line on what the deck is, the controls (→/click next, ← back, N notes, O overview, F fullscreen, B black screen, M sound), sources, and what she'd need to change if she presents in another language. Deck text in English unless she asks otherwise.

@@ -2,6 +2,16 @@
 
 Newest first. Every change to the engine, the method or the demo gets an entry: what changed and why.
 
+## 2026-11-29 · v0.2 · images, live bars, CJK, blackout
+
+Came out of building a Chinese 12-slide competition deck on the engine.
+
+- **Image items** (`img` + `DECK.images`): posters and logos as embedded data URIs, rounded, drop shadow, rise-in. Preloaded with fonts so the first frame isn't missing pictures.
+- **Rect as a function** + `radius`/`alpha`: a before/after bar can shrink live with an anim value (25 → 5 minutes) instead of swapping two static shapes.
+- **CJK**: per-character reveal, CJK fallbacks in every stack, `fonts.load` is called with the deck's own text so Google Fonts serves the needed CJK subsets. `serif` with a weight gives an upright serif (Chinese has no italic).
+- **B / . → black screen** (fades through the grade pass), standard presenter-clicker behaviour for Q&A.
+- Lessons: one custom shader per idea still matters most — a desk lamp + window skyline that reappears in the finale with every light on carries more emotion than any transition. Put headlines away from bright scene features (sun, glow); check contact sheets at every beat.
+
 ## 2026-11-29 · skill synced
 
 `SKILL.md` now holds the full cinematic-deck skill as saved in Claude, plus a sync step: every change to the engine, method or skill is committed here with a NOTES entry.

@@ -6,6 +6,8 @@ Stage is 1920 × 1080, y grows downward. It is contained in any window; scenes b
 window.DECK = {
   title: 'Deck title',
   theme: { bg, accent, warm, ink, dim },   // hex colours
+  images: { key: 'data:image/jpeg;base64,…' },  // optional, embedded so the file stays offline-safe
+  fonts: ['900 64px "Noto Sans SC"', …],      // optional, faces to preload (loaded with the deck's own text, so CJK subsets come down)
   slides: [ /* slide objects */ ]
 };
 ```
@@ -38,7 +40,11 @@ Text: `{t, x, y, size, font, weight, color, align, at, until, delay, dur, stagge
 - `at` beat it appears, `until` beat it leaves
 - `t`, `x`, `y` may be functions of state `s`: `s.t`, `s.beat`, `s.bt`, `s.a` (anim values), `s.v` (anim velocities), `s.box[id]` (measured bounds of items with `id`)
 
-Rectangle: `{rect:[x,y,w,h], color, at, until, style}`
+Rectangle: `{rect:[x,y,w,h], color, radius, alpha, at, until, style}` — `rect` may be a function of `s`, for bars that grow or shrink with an anim value.
+
+Image: `{img:'key', box:[x,y,w,h], radius, shadow, at, until, delay, dur, style:'rise|fade|none'}` — `key` from `DECK.images`; `box` may be a function of `s`.
+
+Chinese / Japanese text animates per character (numbers and Latin runs stay whole) with a shorter default stagger. Font stacks fall back to Noto Sans SC / PingFang / Microsoft YaHei, so a venue without internet still renders CJK.
 
 ## Scene parameters
 

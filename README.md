@@ -17,6 +17,7 @@ GitHub Pages (once enabled in Settings → Pages): https://misszmissz499-png.git
 | N | speaker notes and timer |
 | O | overview of all slides |
 | F | fullscreen |
+| B or . | black screen |
 | M | sound on / off |
 | 1–9 | jump to slide |
 | H | help |
