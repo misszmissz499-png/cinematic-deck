@@ -1,0 +1,28 @@
+# Design log
+
+Newest first. Every change to the engine, the method or the demo gets an entry: what changed and why.
+
+## 2026-11-29 · v0.1 · first release
+
+**Starting point.** Reverse-engineered *The Last Boring Slide* (a public artifact): one ~7,000-line HTML file, three.js and six fonts inlined, 13 hand-written GLSL scenes, 10 custom transitions, synthesized audio, beat timelines with speaker notes.
+
+**What is reusable and what is not.** The original's 3D worlds are bespoke per topic and cannot be generated generically. What generalizes:
+1. The engine: slides × beats, text composited into the frame so transitions carry it, presenter tools.
+2. A scene and transition library that covers common business stories (price drop, scale, mechanism, forecast).
+3. The storyline: boring template opening → it breaks → one idea per slide, one number per beat → back to the plain template for one last question.
+
+Each new topic should still get one or two custom shader scenes, otherwise every deck looks alike.
+
+**Decisions.**
+- Raw WebGL2, no three.js: full-screen fragment shaders cover everything here and keep the file small (~60 KB vs several MB).
+- Text drawn to a 2D canvas, uploaded only while animating, composited per slide before the transition, so a tear rips the words too.
+- Config holds functions (`t: s => ...`) so labels can follow scene values (live counters, markers).
+- Adaptive quality: render scale drops when frames exceed 28 ms, so older laptops still run, with softer scenes.
+- Sound is synthesized with WebAudio; nothing to download. Starts on first key or click (browser rule).
+
+**Verified in headless Chrome (software GL).** All 6 slides, 18 beats, 5 transitions render with no console errors. Fixed in testing: sun glare leaking into terrain fog, town lights rendering as squares, containers too brown, chart labels under the closing number.
+
+**Known limits.**
+- Not tested on a real GPU, projector or phone yet.
+- Google Fonts needed for the intended type; offline it falls back to system fonts.
+- No export to PPTX or PDF; it is a web page.
